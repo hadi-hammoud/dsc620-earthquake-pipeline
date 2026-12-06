@@ -1,0 +1,33 @@
+/* Architecture of the pipeline. Render with:  neato -Tpng -Gdpi=200 architecture.dot -o ../architecture.png
+   Node positions are fixed (x,y in inches) so the drawing keeps two clean rows. */
+digraph architecture {
+    graph [layout=neato, splines=ortho, bgcolor="white", pad=0.2, outputorder=edgesfirst];
+    node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#9c9c9c",
+           fillcolor="white", penwidth=1.2, margin="0.12,0.08", width=2.5, height=1.15, fixedsize=true];
+    edge  [color="#666666", arrowsize=0.7, penwidth=1.2, fontname="Helvetica", fontsize=10, fontcolor="#555555"];
+
+    /* Row 1: sources, extraction, raw layer, the runner */
+    usgs [pos="0,4.55!", height=0.8, label=<<b>USGS earthquake API</b><br/>GeoJSON, no key>];
+    geonames [pos="0,3.45!", height=0.8, label=<<b>GeoNames LB.zip</b><br/>text file, CC BY 4.0>];
+    extract [pos="3.2,4!", label=<<b>Extract</b> (src/extract)<br/>count, then pages with<br/>limit and offset, retries,<br/>1 s pause, User-Agent>];
+    raw [pos="6.4,4!", fillcolor="#f4f8fd", label=<<b>Raw layer</b> (data/raw)<br/>8 GeoJSON pages, LB.zip<br/>saved as received<br/>manifest.csv>];
+    runner [pos="9.6,4!", shape=note, fillcolor="#fafafa", label=<<b>run_pipeline.py</b><br/>one command, all steps<br/>logs/pipeline.log<br/>etl_run_log, fingerprint>];
+
+    /* Row 2: staging and tests, transform, warehouse, dashboard */
+    stg [pos="0,1.6!", fillcolor="#f4f8fd", label=<<b>Staging</b><br/>stg_usgs_earthquakes<br/>stg_geonames_places<br/>clean, cast, dedupe>];
+    tests [pos="3.2,1.6!", fillcolor="#f4f8fd", label=<<b>Data tests</b> (src/quality)<br/>24 tests on every run<br/>quarantine, warn, stop>];
+    quarantine [pos="3.2,0!", height=0.8, fillcolor="#fff4ec", color="#f47230", label=<<b>quarantine</b><br/>etl_test_results>];
+    transform [pos="6.4,1.6!", fillcolor="#f4f8fd", label=<<b>Transform</b> (valid rows)<br/>business rules<br/>nearest place join<br/>row count checks>];
+    star [pos="9.6,1.6!", fillcolor="#f4f8fd", label=<<b>Warehouse</b> (SQLite)<br/>fact_earthquake<br/>dim_date, dim_place,<br/>dim_region>];
+    dash [pos="9.6,0!", height=0.8, fillcolor="#eef5ff", color="#257de0", label=<<b>Dash dashboard</b><br/>3 charts, 3 filters>];
+
+    usgs -> extract;
+    geonames -> extract;
+    extract -> raw;
+    raw -> stg;
+    stg -> tests;
+    tests -> transform;
+    tests -> quarantine [xlabel="failed rows  "];
+    transform -> star;
+    star -> dash;
+}

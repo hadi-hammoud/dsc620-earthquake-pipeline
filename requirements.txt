@@ -1,0 +1,7 @@
+dash==4.5.2
+numpy==2.4.6
+pandas==2.3.3
+plotly==7.2.0
+pytest==9.2.0
+python-dotenv==1.2.4
+requests==2.34.2

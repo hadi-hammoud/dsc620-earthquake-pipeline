@@ -1,0 +1,40 @@
+# Continuous integration: on every push the unit tests run, then a small
+# end to end run of the pipeline on one year of real data, twice, to check
+# that the second run gives exactly the same tables.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-run:
+    runs-on: ubuntu-latest
+    env:
+      START_YEAR: "2024"
+      END_YEAR: "2024"
+      USER_AGENT: "DSC620-earthquake-pipeline/1.0 (LAU student project, CI run)"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: End to end run on one year of data
+        run: python run_pipeline.py
+
+      - name: Second run must give the same tables
+        run: |
+          python run_pipeline.py --skip-extract
+          python -c "import sqlite3; c = sqlite3.connect('data/warehouse/earthquakes.db'); n = c.execute('SELECT COUNT(DISTINCT fingerprint) FROM etl_run_log').fetchone()[0]; print('distinct fingerprints:', n); assert n == 1"
+
+      - name: Show the pipeline log
+        if: always()
+        run: cat logs/pipeline.log || true

@@ -1,0 +1,200 @@
+/* Dash loads every file in the assets folder automatically */
+body {
+    margin: 0;
+    background: #eff2f5;
+    color: #1f2a36;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px 32px;
+    /* blue accent for the Dash sliders and checkboxes instead of the default purple */
+    --Dash-Fill-Interactive-Strong: #1b64be;
+}
+
+/* Header, across the whole window */
+.header {
+    background: #1f2a36;
+    color: white;
+    border-bottom: 4px solid #f47230;
+}
+
+.header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 26px 28px 22px;
+}
+
+.kicker {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f9a77d;
+    margin-bottom: 6px;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 0 0 6px;
+}
+
+.subtitle {
+    color: #c9d1d9;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Filters */
+.filter-bar {
+    background: white;
+    border: 1px solid #dde2e7;
+    border-radius: 10px;
+    padding: 14px 18px 8px;
+    margin-top: 18px;
+}
+
+.filters {
+    display: flex;
+    gap: 22px;
+}
+
+.filter {
+    flex: 1;
+    min-width: 0;
+}
+
+.filter.wide {
+    flex: 1.4;
+}
+
+.filter.regions-filter {
+    flex: 1.35;
+}
+
+.filter label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #56636f;
+    margin-bottom: 8px;
+}
+
+.regions label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    color: #1f2a36;
+    margin: 6px 10px 4px 0;
+}
+
+.filters-note {
+    font-size: 12px;
+    color: #56636f;
+    margin: 12px 0 0;
+}
+
+/* Stat cards */
+.stats {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.stat {
+    flex: 1;
+    min-width: 0;
+    background: white;
+    border: 1px solid #dde2e7;
+    border-top: 3px solid #257de0;
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #56636f;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.stat-detail {
+    font-size: 13px;
+    color: #56636f;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Chart cards */
+.row {
+    display: flex;
+    gap: 16px;
+}
+
+.row .card {
+    flex: 1;
+    min-width: 0;
+}
+
+.card {
+    background: white;
+    border: 1px solid #dde2e7;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 16px;
+}
+
+h3 {
+    font-size: 16px;
+    margin: 0 0 2px;
+}
+
+.note {
+    font-size: 13px;
+    color: #56636f;
+    margin: 0 0 6px;
+}
+
+/* Table */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.table th {
+    text-align: left;
+    color: #56636f;
+    font-weight: 600;
+    border-bottom: 2px solid #dde2e7;
+    padding: 7px 8px;
+}
+
+.table td {
+    border-bottom: 1px solid #eef1f4;
+    padding: 7px 8px;
+}
+
+.table tbody tr:nth-child(even) {
+    background: #f7f9fb;
+}
+
+.table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.footer {
+    font-size: 12px;
+    color: #56636f;
+    margin-top: 20px;
+}

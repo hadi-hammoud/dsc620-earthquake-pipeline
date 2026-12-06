@@ -1,0 +1,52 @@
+digraph star_schema {
+    graph [rankdir=LR, fontname="Helvetica", bgcolor="white", nodesep=0.5, ranksep=0.9, pad=0.2];
+    node  [shape=plaintext, fontname="Helvetica", fontsize=11];
+    edge  [color="#666666", arrowhead=crow, arrowtail=none, dir=both, arrowsize=0.8, penwidth=1.1];
+
+    dim_date [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#9c9c9c">
+        <tr><td bgcolor="#dbe9fb" align="left"><b>dim_date</b>  (2,192 rows)</td></tr>
+        <tr><td align="left" port="pk"><b>date_key</b>  PK, YYYYMMDD</td></tr>
+        <tr><td align="left">full_date</td></tr>
+        <tr><td align="left">year, quarter, month</td></tr>
+        <tr><td align="left">month_name, day, day_of_week</td></tr>
+      </table>>];
+
+    dim_place [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#9c9c9c">
+        <tr><td bgcolor="#dbe9fb" align="left"><b>dim_place</b>  (3,310 rows)</td></tr>
+        <tr><td align="left" port="pk"><b>place_key</b>  PK, GeoNames id</td></tr>
+        <tr><td align="left">place_name, ascii_name</td></tr>
+        <tr><td align="left">feature_code, feature_label</td></tr>
+        <tr><td align="left">governorate</td></tr>
+        <tr><td align="left">latitude, longitude</td></tr>
+        <tr><td align="left">population, elevation_m</td></tr>
+      </table>>];
+
+    dim_region [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#9c9c9c">
+        <tr><td bgcolor="#dbe9fb" align="left"><b>dim_region</b>  (11 rows)</td></tr>
+        <tr><td align="left" port="pk"><b>region_key</b>  PK</td></tr>
+        <tr><td align="left">region_name</td></tr>
+      </table>>];
+
+    fact [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#257de0">
+        <tr><td bgcolor="#257de0" align="left"><font color="white"><b>fact_earthquake</b>  (2,189 rows)</font></td></tr>
+        <tr><td align="left"><i>Grain: one row per USGS earthquake event</i></td></tr>
+        <tr><td align="left"><b>event_id</b>  PK</td></tr>
+        <tr><td align="left" port="date">date_key  FK</td></tr>
+        <tr><td align="left" port="place">place_key  FK (nearest Lebanese place)</td></tr>
+        <tr><td align="left" port="region">region_key  FK</td></tr>
+        <tr><td align="left">event_time_utc</td></tr>
+        <tr><td align="left">magnitude, magnitude_type, magnitude_class</td></tr>
+        <tr><td align="left">depth_km, depth_is_default</td></tr>
+        <tr><td align="left">latitude, longitude</td></tr>
+        <tr><td align="left">distance_km, distance_band</td></tr>
+        <tr><td align="left">place_text, significance</td></tr>
+      </table>>];
+
+    dim_date:pk -> fact:date;
+    dim_region:pk -> fact:region;
+    fact:place -> dim_place:pk [arrowhead=none, arrowtail=crow];
+}
